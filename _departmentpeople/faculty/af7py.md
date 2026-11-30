@@ -8,6 +8,7 @@ office: 225 Kerchof Hall
 phone:
 email: af7py@virginia.edu
 image: __SITE_URL__/img/people/Farhat.jpg
+image_position: "center 10%"
 personal_page:
 
 research_tags:

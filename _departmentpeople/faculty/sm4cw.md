@@ -9,6 +9,7 @@ office: 309 Kerchof Hall
 phone: 434-924-8896
 email: sm4cw@virginia.edu
 image: __SITE_URL__/img/people/Maloni.jpg
+image_position: "center 30%"
 personal_page: https://sites.google.com/view/sara-maloni
 
 research_tags:

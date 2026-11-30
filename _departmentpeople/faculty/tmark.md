@@ -8,6 +8,7 @@ office: 327 Kerchof Hall
 phone: 434-924-4948
 email: tmark@virginia.edu
 image: __SITE_URL__/img/people/Mark.jpg
+image_position: "center 25%"
 personal_page: https://uva.theopenscholar.com/tom-mark
 
 research_tags:

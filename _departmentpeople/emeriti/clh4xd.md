@@ -8,6 +8,7 @@ office: 213 Kerchof Hall
 phone: 434-924-4946
 email: huneke@virginia.edu
 image: __SITE_URL__/img/people/2021-fall/Huneke_C.jpg
+image_position: "center 35%"
 # personal_page: http://faculty.virginia.edu/huneke/
 
 

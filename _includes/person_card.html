@@ -3,7 +3,7 @@
     {% if include.person.image %}
       <img src="{{ include.person.image | replace: '__SITE_URL__', site.url }}"
            alt="{{ include.person.name }} {{ include.person.lastname }}"
-           class="card-img-top img-fluid" style="max-height:200px;object-fit:cover" loading="lazy">
+           class="card-img-top img-fluid" style="max-height:200px;object-fit:cover;object-position:{{ include.person.image_position | default: 'center' }}" loading="lazy">
     {% endif %}
     <div class="card-body">
       <h3 class="nonupper-h5"><a href="{{ site.url }}/people/{{ include.person.UVA_id }}/">{{ include.person.name }} {{ include.person.lastname }}</a></h3>

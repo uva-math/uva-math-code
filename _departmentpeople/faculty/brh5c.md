@@ -9,6 +9,7 @@ office: 219 Kerchof Hall
 phone: 434-243-8778
 email: brh5c@virginia.edu
 image: __SITE_URL__/img/people/2022-fall/Hayes.jpg 
+image_position: "center 10%"
 personal_page: https://sites.google.com/site/benhayeshomepage/
 
 

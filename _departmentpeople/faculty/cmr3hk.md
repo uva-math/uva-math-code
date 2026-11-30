@@ -8,6 +8,7 @@ office: 223 Kerchof Hall
 # phone: 
 email: cmr3hk@virginia.edu
 image: __SITE_URL__/img/people/2019-nov/Reidys.png
+image_position: "center 40%"
 # personal_page: 
 
 research_tags:

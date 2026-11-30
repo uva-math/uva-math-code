@@ -8,6 +8,7 @@ office: 202 Kerchof Hall
 phone: 434-924-4924 
 email: ldp@virginia.edu
 image: __SITE_URL__/img/people/Pitt.jpg
+image_position: "center 35%"
 personal_page:
 
 research_tags:

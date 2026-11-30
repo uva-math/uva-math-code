@@ -8,6 +8,7 @@ office: 227 Kerchof Hall
 phone: 434-924-4926
 email: malek@virginia.edu
 image: __SITE_URL__/img/people/Abdesselam.jpg
+image_position: "center 40%"
 personal_page: https://mabdesselam.github.io/
 
 research_tags:

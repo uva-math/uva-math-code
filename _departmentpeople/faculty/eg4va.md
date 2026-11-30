@@ -9,6 +9,7 @@ office: 221 Kerchof Hall
 phone: 434-924-1790
 email: eg4va@virginia.edu
 image: __SITE_URL__/img/people/2021-fall/Gazaki_V.jpg
+image_position: "center 0%"
 personal_page: "https://sites.google.com/view/valiagazakihomepage/home"
 
 
