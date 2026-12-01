@@ -16,8 +16,8 @@ Usage:
     python3 scripts/schedule/update.py --write --data sections.json   # reuse a dump
 
 Since August 2026 HoosList answers plain HTTP clients with a Cloudflare challenge, so
-the fetch falls back to reading the page out of a running Chrome; --chrome skips
-straight to that.
+the fetch falls back to reading the page out of Chrome (started if closed); --chrome
+skips straight to that.
 """
 
 from __future__ import annotations
@@ -43,7 +43,7 @@ def main() -> int:
     p.add_argument("--semester", help='override the term read off the sheet, e.g. "Spring 2027"')
     p.add_argument("--data", help="reuse a hooslist_fetch.py dump instead of fetching")
     p.add_argument("--chrome", action="store_true",
-                   help="read the page out of a running Chrome, skipping the HTTP "
+                   help="read the page out of Chrome, skipping the HTTP "
                         "attempt the challenge will refuse (it falls back to this "
                         "anyway)")
     p.add_argument("--site", default=str(REPO), help="repository root")

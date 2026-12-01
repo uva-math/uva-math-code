@@ -12,8 +12,9 @@ feeds carries no rooms -- see --room-note.
 
 Reaching the page is the part that can fail: since August 2026 HoosList sits behind a
 Cloudflare managed challenge, which answers every plain HTTP client with 403 no matter
-what headers it sends. The fetch falls back to reading the page out of a running
-Chrome, which passes the challenge because it is a browser actually in use.
+what headers it sends. The fetch falls back to reading the page out of Chrome, which
+passes the challenge because it is a browser actually in use. Chrome is started first
+if it is closed.
 
 Usage:
     python3 scripts/schedule/hooslist_fetch.py --semester "Fall 2026" -o sections.json
@@ -31,6 +32,8 @@ import pathlib
 import re
 import subprocess
 import sys
+import threading
+import time
 import urllib.error
 import urllib.request
 
@@ -98,35 +101,105 @@ come from a browser actually in use, so the Chrome route above is the way in; fi
 whatever it reported and rerun."""
 
 
+def _osa(script: str) -> subprocess.CompletedProcess | None:
+    try:
+        return subprocess.run(["osascript", "-e", script],
+                              capture_output=True, text=True, timeout=20)
+    except subprocess.TimeoutExpired:
+        return None
+
+
+def _front_bundle() -> str:
+    asn = subprocess.run(["lsappinfo", "front"], capture_output=True, text=True).stdout.strip()
+    info = subprocess.run(["lsappinfo", "info", "-only", "bundleid", asn],
+                          capture_output=True, text=True).stdout
+    m = re.search(r'="([^"]+)"', info)
+    return m.group(1) if m else ""
+
+
+def ensure_chrome_running(app: str = "Google Chrome", wait: float = 60.0) -> None:
+    """Start Chrome if it is closed, and return once it answers AppleScript.
+
+    The daily hook fires on a commit, whether or not a browser is open. Started with
+    no startup window, Chrome stays behind the other apps; an ordinary launch comes to
+    the front even under `open -g`.
+    """
+    r = _osa(f'application "{app}" is running')
+    if r and r.stdout.strip() == "true":
+        return
+    print(f"hooslist: {app} is closed; opening it", file=sys.stderr)
+    o = subprocess.run(["open", "-g", "-a", app, "--args", "--no-startup-window"],
+                       capture_output=True, text=True)
+    if o.returncode != 0:
+        raise SystemExit(f"could not open {app}: {' '.join(o.stderr.split())}")
+    deadline = time.monotonic() + wait
+    while time.monotonic() < deadline:
+        r = _osa(f'tell application "{app}" to count windows')
+        if r and r.returncode == 0:
+            return
+        time.sleep(0.5)
+    raise SystemExit(f"{app} did not finish starting within {wait:.0f}s")
+
+
+def _keep_behind(done: threading.Event, app: str = "Google Chrome") -> None:
+    """Hand the keyboard back whenever Chrome takes it, until `done` is set.
+
+    A new window or tab brings Chrome to the front when the request comes from the
+    frontmost app's own processes, which is the case for a commit made in a terminal.
+    Nothing in Chrome's AppleScript opens one in the background, so the app that was
+    in front is put back as soon as Chrome replaces it.
+    """
+    before = _front_bundle()
+    r = _osa(f'id of application "{app}"')
+    mine = r.stdout.strip() if r else ""
+    if not before or not mine or before == mine:
+        return
+    settle = None
+    while settle is None or time.monotonic() < settle:
+        if _front_bundle() == mine:
+            subprocess.run(["open", "-b", before], capture_output=True)
+        if settle is None and done.is_set():
+            settle = time.monotonic() + 0.5
+        time.sleep(0.05)
+
+
 def fetch_via_chrome(term: str, group: str) -> str:
-    """Read the section anchors out of a running Chrome, via AppleScript.
+    """Read the section anchors out of Chrome, via AppleScript.
 
     Chrome passes the Cloudflare challenge because it is a real browser with a real
     profile; Playwright/Chromium does not -- Cloudflare fingerprints it and returns a
-    firewall block rather than a challenge. So this drives the browser already on the
-    desk instead of launching one.
+    firewall block rather than a challenge. So this drives the installed Chrome,
+    starting it if it is closed, instead of an automated browser.
     """
     url = f"{BASE}/{term}/Group/{group}"
+    done = threading.Event()
+    keeper = None
     try:
+        ensure_chrome_running()
+        keeper = threading.Thread(target=_keep_behind, args=(done,), daemon=True)
+        keeper.start()
         r = subprocess.run(["osascript", str(CHROME_SCRIPT), url, CHROME_JS],
                            capture_output=True, text=True, timeout=180)
     except FileNotFoundError:
         raise SystemExit("osascript not found; the Chrome route is macOS-only") from None
     except subprocess.TimeoutExpired:
         raise SystemExit("Chrome did not finish loading the page within 180s") from None
+    finally:
+        done.set()
+        if keeper:
+            keeper.join()
     if r.returncode != 0:
         err = " ".join(r.stderr.split())
         if "Executing JavaScript through AppleScript is turned off" in err:
             raise SystemExit(CHROME_OFF_HELP)
         if "is not running" in err or "isn't running" in err:
-            raise SystemExit("Google Chrome is not running. Open it, load any page, "
-                             "and rerun.")
+            raise SystemExit("Google Chrome closed while the page was being read. "
+                             "Rerun.")
         # Anything unexpected still has to leave the reader with something to do: the
-        # two things that actually go wrong here are Chrome being closed and the
-        # AppleScript permission being off.
+        # thing that actually goes wrong here is the AppleScript permission being off.
         raise SystemExit(f"could not read the page out of Chrome: {err}\n\n"
-                         "Check that Chrome is running, and that View > Developer > "
-                         "Allow JavaScript from Apple Events is ticked.")
+                         "Check that View > Developer > Allow JavaScript from Apple "
+                         "Events is ticked in Chrome.")
     return r.stdout
 
 

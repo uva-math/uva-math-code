@@ -60,10 +60,14 @@ would be the fallback now requires authentication. The challenge is passed by ru
 JavaScript, so the page has to come from a real browser — and not a fresh automated one,
 which Cloudflare fingerprints and blocks outright, harder than curl.
 
-So the fetch falls back automatically to reading the page out of a running Chrome, via
+So the fetch falls back automatically to reading the page out of Chrome, via
 `scripts/schedule/chrome_page.applescript`. `make schedule` and the daily hook work
-unchanged; they just need Chrome running, and Chrome's **View > Developer > Allow
-JavaScript from Apple Events** turned on (one-time, Chrome remembers). The AppleScript
+unchanged: the fetch starts Chrome if it is closed, with no startup window so it stays
+behind the other apps, and waits until it answers (Chrome is Claude's browser since
+December 2026, not one left open all day). Opening the tab brings Chrome forward for a
+fraction of a second; the fetch hands the keyboard back to the app that had it. They
+need Chrome's **View > Developer > Allow JavaScript from Apple Events** turned on
+(one-time per Chrome profile, Chrome remembers). The AppleScript
 reuses a tab already showing the page, or opens one and closes it again. `--chrome` skips
 the HTTP attempt that will be refused; it takes about a second.
 

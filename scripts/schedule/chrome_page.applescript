@@ -15,12 +15,21 @@ on run argv
             set foundTab to make new tab at end of tabs of front window with properties {URL:targetURL}
             set madeTab to true
         end if
-        repeat 240 times
-            if not (loading of foundTab) then exit repeat
-            delay 0.25
-        end repeat
-        delay 0.4
-        set theResult to (execute foundTab javascript jsCode)
+        try
+            repeat 240 times
+                if not (loading of foundTab) then exit repeat
+                delay 0.25
+            end repeat
+            delay 0.4
+            set theResult to (execute foundTab javascript jsCode)
+        on error errMsg number errNum
+            if madeTab then
+                try
+                    close foundTab
+                end try
+            end if
+            error errMsg number errNum
+        end try
         if madeTab then close foundTab
         return theResult
     end tell
