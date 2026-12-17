@@ -7,12 +7,12 @@
   tag: RT
 
 - 
-  name: Algebra and Representation Theory
+  name: Algebra and Number Theory
   overtag: true
-  tag: ART
+  tag: ANT
   includes:
     - AL
-    - RT
+    - NT
 
 - 
   name: Geometry
@@ -78,10 +78,10 @@
   tag: NT
 
 -
-  name: Combinatorics and Number Theory
+  name: Combinatorics and Representation Theory
   overtag: true
-  tag: CNT
+  tag: CRT
   includes:
     - CO
-    - NT
+    - RT
 

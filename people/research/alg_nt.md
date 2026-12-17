@@ -1,9 +1,11 @@
 ---
 layout: research_area
-permalink: /research/CNT/
+permalink: /research/ANT/
+redirect_from:
+  - /research/ART/
 events: false
 nav_parent: People
-title: Combinatorics and Number Theory Research
+title: Algebra and Number Theory Research
 ---
 
 {% include research_area_page.html %}

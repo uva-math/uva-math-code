@@ -12,6 +12,7 @@ personal_page: https://uva.theopenscholar.com/weiqiang-wang
 
 research_tags:
 - RT
+- AL
 
 specialty: Representation Theory, Quantum Groups
 
