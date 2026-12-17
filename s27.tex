@@ -1,0 +1,335 @@
+% UVA Mathematics --- Spring 2027 class schedule, compact printable sheet.
+% Builds schedule.pdf: pdflatex schedule.tex, one pass, no dependencies.
+%
+% This file is the source of record. Refresh the meeting, enrollment, and instructor
+% cells from HoosList with scripts/schedule/update.py --write, which also recompiles
+% the PDF and restages the archival per-term copy.
+%
+% Rooms are deliberately absent -- they are not public data. Every room argument is
+% empty, and the build refuses to run if one is ever filled in.
+\def\PublicSchedule{1}
+\documentclass[8pt,landscape]{extarticle}
+\usepackage[letterpaper,margin=0.32in,top=0.28in,bottom=0.28in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{multicol}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage[table]{colortbl}
+\pagestyle{empty}
+\linespread{0.90}\selectfont
+\setlength{\parindent}{0pt}
+\setlength{\columnsep}{0.28in}
+\definecolor{hdr}{gray}{0.25}
+\definecolor{lite}{gray}{0.45}
+
+\ifdefined\PublicSchedule
+  \newcommand{\VersionLabel}{\enspace\textcolor{lite}{(public reference)}}
+  \newcommand{\Room}[1]{}
+  \newcommand{\GridRoom}[1]{}
+  \newcommand{\RoomLegend}{rooms omitted}
+  \newcommand{\GridRoomNote}{rooms omitted;\space}
+\else
+  \newcommand{\VersionLabel}{}
+  \newcommand{\Room}[1]{#1}
+  \newcommand{\GridRoom}[1]{ (#1)}
+  \newcommand{\RoomLegend}{NCH = New Cabell}
+  \newcommand{\GridRoomNote}{room in parentheses;\space}
+\fi
+
+% column widths for a section row
+\newlength{\wsec}\setlength{\wsec}{0.30in}
+\newlength{\wnum}\setlength{\wnum}{0.40in}
+\newlength{\wtime}\setlength{\wtime}{1.00in}
+\newlength{\wroom}
+\ifdefined\PublicSchedule
+  \setlength{\wroom}{0.20in}
+\else
+  \setlength{\wroom}{0.82in}
+\fi
+\newlength{\wseat}\setlength{\wseat}{0.78in}
+
+% \s{sec}{class#}{days time}{room}{seats}{instructor}
+\newcommand{\Sx}[6]{%
+  \makebox[\wsec][l]{#1}\makebox[\wnum][l]{\textcolor{lite}{#2}}%
+  \makebox[\wtime][l]{#3}\makebox[\wroom][l]{\Room{#4}}%
+  \makebox[\wseat][l]{#5}#6\par}
+% discussion row: section label already carries the D
+\newcommand{\Dx}[5]{%
+  \makebox[\wsec][l]{\textcolor{lite}{#1}}\makebox[\wnum][l]{\textcolor{lite}{#2}}%
+  \makebox[\wtime][l]{\textcolor{lite}{#3}}\makebox[\wroom][l]{\textcolor{lite}{\Room{#4}}}%
+  \makebox[\wseat][l]{}\textcolor{lite}{#5}\par}
+% course header
+\newcommand{\Ch}[3]{%
+  \par\addvspace{2.4pt}\penalty-200
+  {\color{hdr}\hrule height 0.4pt}\nobreak\vspace{0.9pt}\nobreak
+  \textbf{#1}\hspace{0.6em}#2\hfill\textcolor{lite}{#3}\par\nobreak\vspace{0.9pt}\nobreak}
+\newcommand{\tbd}{\textcolor{lite}{---}}
+
+\newcommand{\SnapshotStamp}{manual HoosList snapshot, 2026-12-16 20:15 PST}
+
+\begin{document}
+
+{\large\textbf{UVA Mathematics --- Spring 2027}\VersionLabel}\quad\hfill
+Jan 20 -- May 4\quad\textbullet\quad
+section size = enrolled/capacity\quad\textbullet\quad
+\RoomLegend\quad\textbullet\quad
+\SnapshotStamp
+\vspace{2pt}\hrule height 0.8pt
+\vspace{3pt}
+
+\begin{multicols}{2}
+
+\Ch{MATH 1140}{Financial Mathematics}{3 units}
+\Sx{001}{10163}{TuTh 9:30--10:45}{}{36/36}{\tbd}
+\Sx{002}{10985}{TuTh 11:00--12:15}{}{36/36}{\tbd}
+\Sx{003}{12516}{MoWe 2:00--3:15}{}{36/36}{\tbd}
+
+\Ch{MATH 1160}{Algebra, Number Systems, and Number Theory}{3 units}
+\Sx{001}{10164}{TuTh 2:00--3:15}{}{0/36}{Beamer}
+
+\Ch{MATH 1192}{Survey of Calculus IB}{3 units}
+\Sx{100}{20365}{TuTh 9:30--10:45}{}{13/28}{\tbd}
+\Sx{200}{20366}{TuTh 11:00--12:15}{}{28/28}{\tbd}
+\Sx{300}{20367}{MoWe 3:30--4:45}{}{16/28}{\tbd}
+\Sx{400}{20368}{MWF 10:00--10:50}{}{21/28}{\tbd}
+
+\Ch{MATH 1210}{A Survey of Calculus I}{3 units}
+\Sx{100}{10165}{TuTh 8:00--9:15}{}{32/36}{\tbd}
+\Sx{200}{20351}{TuTh 11:00--12:15}{}{32/36}{\tbd}
+\Sx{300}{12433}{TuTh 2:00--3:15}{}{32/36}{\tbd}
+\Sx{400}{12075}{TuTh 3:30--4:45}{}{36/36}{\tbd}
+\Sx{500}{13675}{MWF 11:00--11:50}{}{34/34}{\tbd}
+\Sx{700}{12434}{MoWe 3:30--4:45}{}{36/36}{\tbd}
+\Sx{920}{12864}{MWF 10:00--10:50}{}{34/34}{\tbd}
+
+\Ch{MATH 1220}{A Survey of Calculus II}{3 units}
+\Sx{100}{10169}{TuTh 9:30--10:45}{}{27/36}{\tbd}
+\Sx{500}{20353}{MWF 12:00--12:50}{}{25/36}{\tbd}
+\Sx{600}{20354}{TuTh 12:30--1:45}{}{32/36}{\tbd}
+
+\Ch{MATH 1310}{Calculus I}{4 units}
+\Sx{100}{10170}{TuTh 9:30--10:45}{}{23/28}{\tbd}
+\Dx{101}{10171}{Fr 10:00--10:50}{}{\tbd}
+\Sx{300}{11857}{TuTh 12:30--1:45}{}{27/28}{\tbd}
+\Dx{301}{11858}{Fr 11:00--11:50}{}{\tbd}
+\Sx{400}{13678}{TuTh 2:00--3:15}{}{22/28}{\tbd}
+\Dx{401}{13679}{Fr 12:00--12:50}{}{\tbd}
+\Sx{500}{20428}{MoWe 2:00--3:15}{}{28/28}{\tbd}
+\Dx{501}{20429}{Th 4:00--4:50}{}{\tbd}
+
+\Ch{MATH 1320}{Calculus II}{4 units}
+\Sx{100}{11114}{TuTh 9:30--10:45}{}{22/28}{\tbd}
+\Dx{101}{11115}{Fr 10:00--10:50}{}{\tbd}
+\Sx{200}{10172}{TuTh 11:00--12:15}{}{19/28}{\tbd}
+\Dx{201}{11054}{Fr 9:00--9:50}{}{\tbd}
+\Sx{300}{10173}{TuTh 12:30--1:45}{}{27/27}{\tbd}
+\Dx{301}{10174}{Fr 11:00--11:50}{}{\tbd}
+\Sx{400}{11353}{TuTh 2:00--3:15}{}{23/28}{\tbd}
+\Dx{401}{11354}{Fr 12:00--12:50}{}{\tbd}
+\Sx{500}{11619}{MoWe 2:00--3:15}{}{26/28}{\tbd}
+\Dx{501}{11620}{Th 4:00--4:50}{}{\tbd}
+
+\Ch{MATH 2310}{Calculus III}{4 units}
+\Sx{100}{10175}{TuTh 9:30--10:45}{}{28/36}{\tbd}
+\Dx{101}{10177}{We 5:00--5:50}{}{\tbd}
+\Sx{200}{10176}{TuTh 2:00--3:15}{}{36/36}{\tbd}
+\Dx{201}{10178}{We 4:00--4:50}{}{\tbd}
+\Sx{300}{12419}{MoWe 2:00--3:15}{}{34/34}{Dimou}
+\Dx{301}{12420}{Tu 4:00--4:50}{}{\tbd}
+\Sx{400}{13757}{MoWe 3:30--4:45}{}{24/36}{Dimou}
+\Dx{401}{13758}{Tu 5:00--5:50}{}{\tbd}
+
+\Ch{MATH 3000}{Transition to Higher Mathematics}{4 units}
+\Sx{100}{11211}{MWF 10:00--10:50}{}{26/36}{Abramenko}
+\Dx{101}{11212}{Th 4:00--4:50}{}{\tbd}
+
+\Ch{MATH 3100}{Introduction to Probability}{3 units}
+\Sx{001}{10845}{MWF 10:00--10:50}{}{40/40}{Sarkar}
+\Sx{002}{10986}{MWF 11:00--11:50}{}{39/40}{Sarkar}
+\Sx{003}{12857}{MWF 12:00--12:50}{}{40/40}{Sarkar}
+
+\Ch{MATH 3250}{Ordinary Differential Equations}{4 units}
+\Sx{100}{10179}{TuTh 9:30--10:45}{}{40/40}{Coupek}
+\Dx{101}{10182}{We 5:00--5:50}{}{\tbd}
+\Sx{200}{10180}{TuTh 11:00--12:15}{}{40/40}{Coupek}
+\Dx{201}{10181}{We 6:00--6:50}{}{\tbd}
+\Sx{300}{12858}{TuTh 12:30--1:45}{}{36/36}{Dimou}
+\Dx{301}{12859}{We 5:00--5:50}{}{\tbd}
+
+\Ch{MATH 3310}{Basic Real Analysis}{4 units}
+\Sx{100}{10183}{TuTh 2:00--3:15}{}{36/36}{Wattanawanichkul}
+\Dx{101}{11852}{We 6:00--6:50}{}{\tbd}
+\Sx{200}{11055}{MoWe 2:00--3:15}{}{36/36}{Pappe}
+\Dx{201}{11853}{Th 5:00--5:50}{}{\tbd}
+
+\Ch{MATH 3315}{Advanced Calculus and Linear Algebra II}{4 units}
+\Sx{100}{11056}{TuTh 11:00--12:15}{}{15/27}{Koberda}
+\Dx{101}{11057}{We 5:00--5:50}{}{Estrada}
+
+\Ch{MATH 3340}{Complex Variables with Applications}{3 units}
+\Sx{001}{10184}{MoWe 3:30--4:45}{}{36/36}{Wattanawanichkul}
+
+\Ch{MATH 3350}{Applied Linear Algebra}{3 units}
+\Sx{001}{10894}{MWF 9:00--9:50}{}{36/44}{James}
+\Sx{002}{12424}{MWF 10:00--10:50}{}{44/44}{James}
+
+\Ch{MATH 3351}{Elementary Linear Algebra}{3 units}
+\Sx{001}{10185}{MoWe 2:00--3:15}{}{36/36}{Wu}
+\Sx{002}{10800}{MoWe 5:00--6:15}{}{36/36}{Wu}
+
+\Ch{MATH 3354}{Survey of Algebra}{3 units}
+\Sx{001}{10186}{MWF 11:00--11:50}{}{36/36}{Cai}
+\Sx{002}{10187}{TuTh 9:30--10:45}{}{35/36}{Qi}
+
+\Ch{MATH 4110}{Introduction to Stochastic Processes}{3 units}
+\Sx{001}{11059}{TuTh 12:30--1:45}{}{36/36}{Melcher}
+
+\Ch{MATH 4140}{Mathematics of Derivative Securities}{3 units}
+\Sx{001}{11060}{TuTh 11:00--12:15}{}{30/36}{Gromoll}
+
+\Ch{MATH 4250}{Differential Equations and Dynamical Systems}{3 units}
+\Sx{001}{11213}{TuTh 12:30--1:45}{}{25/32}{Farhat}
+
+\Ch{MATH 4300}{Elementary Numerical Analysis}{3 units}
+\Sx{001}{20372}{MWF 12:00--12:50}{}{35/36}{Turner}
+
+\Ch{MATH 4330}{Calculus on Manifolds}{3 units}
+\Sx{001}{10891}{TuTh 11:00--12:15}{}{17/23}{Rapinchuk}
+
+\Ch{MATH 4452}{Algebraic Coding Theory}{3 units}
+\Sx{001}{20373}{TuTh 2:00--3:15}{}{15/30}{Ershov}
+
+\Ch{MATH 4651}{Advanced Linear Algebra}{3 units}
+\Sx{001}{11214}{MoWe 5:00--6:15}{}{30/35}{O. Wang}
+
+\Ch{MATH 4652}{Introduction to Abstract Algebra}{3 units}
+\Sx{001}{11061}{TuTh 9:30--10:45}{}{32/32}{Gazaki}
+
+\Ch{MATH 4760}{Topological Data Analysis}{3 units}
+\Sx{001}{21472}{TuTh 12:30--1:45}{}{5/25}{Krushkal}
+
+\Ch{MATH 4840}{Introduction to Mathematical Research}{3 units}
+\Sx{001}{11062}{Fr 2:00--4:15}{}{5/18}{Maloni}
+
+\Ch{MATH 5700}{Introduction to Geometry}{3 units}
+\Sx{001}{10188}{MoWe 2:00--3:15}{}{6/25}{Weisman}
+
+\Ch{MATH 7010}{Seminar on Research in Mathematics}{3 units}
+\Sx{001}{10189}{Mo 3:30--4:45}{}{1/15}{Petrov}
+
+\Ch{MATH 7310}{Real Analysis and Linear Spaces I}{3 units}
+\Sx{001}{10892}{TuTh 2:00--3:15}{}{0/16}{Humphries}
+
+\Ch{MATH 7370}{Probability Theory II}{3 units}
+\Sx{001}{20377}{TuTh 12:30--1:45}{}{5/12}{Gromoll}
+
+\Ch{MATH 7752}{Algebra II}{3 units}
+\Sx{001}{10190}{TuTh 9:30--10:45}{}{0/12}{Rapinchuk}
+
+\Ch{MATH 7800}{Algebraic Topology I}{3 units}
+\Sx{001}{10191}{MoWe 2:00--3:15}{}{0/16}{Bergner}
+
+\Ch{MATH 7830}{Fiber Bundles}{3 units}
+\Sx{001}{20376}{TuTh 11:00--12:15}{}{1/12}{Krushkal}
+
+\Ch{MATH 8310}{Operator Theory I, II}{3 units}
+\Sx{001}{20379}{MWF 11:00--11:50}{}{3/12}{Sherman}
+
+\Ch{MATH 8410}{Harmonic Analysis}{3 units}
+\Sx{001}{20378}{TuTh 2:00--3:15}{}{1/12}{Do}
+
+\Ch{MATH 8600}{Commutative Algebra}{3 units}
+\Sx{001}{20380}{MWF 12:00--12:50}{}{1/12}{Abramenko}
+
+\Ch{MATH 8850}{Topics in Algebraic Topology}{3 units}
+\Sx{001}{14043}{MoWe 3:30--4:45}{}{0/12}{Quigley}
+
+\Ch{MATH 8855}{Theory of Algebras}{3 units}
+\Sx{001}{20375}{TuTh 9:30--10:45}{}{2/12}{W. Wang}
+
+\Ch{Seminars}{}{3 units each}
+\Sx{9010}{11869}{Fr 1:00--1:50}{}{0/18}{Ramanujan--Serre (Gazaki)}
+\Sx{9250}{10359}{TuTh 11:00--12:15}{}{0/12}{Harmonic Analysis \& PDE (Farhat)}
+\Sx{9310}{10360}{Tu 3:30--5:30}{}{0/12}{Operator Theory (Sherman)}
+\Sx{9360}{14326}{Fr 1:00--3:00}{}{1/8}{Probability (Petrov)}
+\Sx{9410}{11124}{Tu 3:30--4:45}{}{2/8}{Galois--Grothendieck (Rapinchuk)}
+\Sx{9450}{12620}{We 2:00--3:15}{}{1/15}{Mathematical Physics (Abdesselam)}
+\Sx{9820}{10361}{TuTh 2:00--3:15}{}{3/18}{Geometry \& Topology (Mark)}
+\Sx{9950}{10362}{WeFr 3:30--4:45}{}{0/8}{Algebra (Qi)}
+
+\Ch{EGMT 1520}{Empirical \& Scientific Engagement}{2 units, Jan 20--Mar 16}
+\Sx{103}{13464}{MoWe 9:30--10:45}{}{36/36}{Uncommon Sense and Mathematical Intuition (Morse)}
+
+\Ch{Independent study and research}{no meeting time}{}
+\textbf{4901} Distinguished Major Thesis: Bergner 11305, Foldes 11434, Mark 13084;
+\tbd\ 13085--13087.\par
+\textbf{4993} Independent Study: Foldes 11481, Qi 11722, Hayes 11298, Turner 11698, Bergner 11699, Foldes 11429, Ono 11969, W. Wang 11990, Koberda 11994, Mark 11997, Maloni 12004, Gazaki 12010, James 12262, Petrov 12264, Imbrie 13142, Quigley 14343, Humphries 14356.\par
+\textbf{5896} Supervised Study: Koberda 11965, Humphries 11966, Ono 11967, Quigley 12005, Foldes 13255, Melcher 14128.\par
+\textbf{9995} Independent Research: Mark 10192, Sherman 11451, Petrov 11452, W. Wang 11453, Bergner 10794, Gazaki 11970, Krushkal 11717, Maloni 11723, Hayes 12298, Foldes 11314, Koberda 11435, Ono 11734, Humphries 12598, Quigley 12599.\par
+\textbf{9998} Prep.\ for Doctoral Research: Grujic 10193, Hayes 11986.\par
+\textbf{9999} Non-Topical Research: W. Wang 10194, Gazaki 10751, Humphries 10752, Kuhn 10753, Gromoll 10754, Krushkal 10755, Abramenko 10757, Parshall 10760, Mark 10883, Ershov 10908, Abdesselam 10909, Melcher 10911, Sherman 10912, Rapinchuk 10914, Bergner 11014, Obus 11018, Koberda 11311, Do 11312, Maloni 11436, Morse 11440.\par
+
+\Ch{Evening special sessions}{0 units, exam nights, not listed above}{}
+\textbf{1192} all sections: Th 7:00--9:00 pm.\par
+\textbf{1210} all sections: Th 7:00--9:00 pm, Feb 11, Mar 4, Apr 1, Apr 29.\par
+\textbf{1220} all sections: Th 7:00--9:00 pm, Feb 18, Apr 1, Apr 22.\par
+\textbf{1310} all sections: Th 7:00--9:00 pm, Feb 11, Mar 4, Apr 1, Apr 22.\par
+\textbf{1320} all sections: We 7:00--9:15 pm, Mar 3, Apr 14.\par
+\textbf{2310-300/400} only: Tu 7:00--8:30 pm, Mar 23, Apr 13.\par
+
+\end{multicols}
+
+\vspace{2pt}
+{\color{hdr}\hrule height 0.8pt}
+\vspace{3pt}
+\textbf{Graduate courses and seminars --- weekly grid}\hspace{1em}
+\textcolor{lite}{(5000-level and above; \GridRoomNote
+clashes: 7752/8855 TuTh 9:30; 7830/9250 TuTh 11:00;
+9010/9360 Fr 1:00; 5700/7800 MoWe 2:00 (+9450 We);
+7310/8410/9820 TuTh 2:00; 7010/8850 Mo 3:30;
+8850/9950 We 3:30; 9310/9410 Tu 3:30.)}
+\vspace{3pt}
+
+\small
+\setlength{\tabcolsep}{3.8pt}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{@{}>{\bfseries}p{0.55in}
+  p{1.85in} p{1.85in} p{1.85in} p{1.85in} p{1.85in}@{}}
+\hline
+& \textbf{Monday} & \textbf{Tuesday} & \textbf{Wednesday} & \textbf{Thursday}
+& \textbf{Friday}\\
+\hline
+9:30 & &
+  7752 Algebra II\GridRoom{};
+  8855 Theory of Algebras\GridRoom{} &
+  & 7752 Algebra II; 8855 Theory of Algebras & \\
+11:00 & 8310 Operator Th.\ I\GridRoom{} &
+  7830 Fiber Bundles\GridRoom{};
+  \textit{9250 Harm.\ An./PDE\GridRoom{}}
+  & 8310 Operator Th.\ I\GridRoom{}
+  & 7830 Fiber Bundles; \textit{9250 Harm.\ An./PDE}
+  & 8310 Operator Th.\ I\GridRoom{}\\
+12:00 & 8600 Comm.\ Algebra\GridRoom{} & & 8600 Comm.\ Algebra\GridRoom{} &
+  & 8600 Comm.\ Algebra\GridRoom{}\\
+12:30 & & 7370 Prob.\ Theory II\GridRoom{} & & 7370 Prob.\ Theory II & \\
+1:00 & & & & & \textit{9010 Ramanujan--Serre\GridRoom{}};
+  \textit{9360 Probability, --3:00\GridRoom{}}\\
+2:00 & 5700 Intro.\ Geometry\GridRoom{};
+  7800 Alg.\ Top.\ I\GridRoom{}
+  & 7310 Real Anal.\ I\GridRoom{};
+  8410 Harm.\ Analysis\GridRoom{};
+  \textit{9820 Geom.\ \& Top.\GridRoom{}}
+  & 5700 Intro.\ Geometry; 7800 Alg.\ Top.\ I;
+  \textit{9450 Math.\ Phys.\GridRoom{}}
+  & 7310 Real Anal.\ I; 8410 Harm.\ Analysis; \textit{9820 Geom.\ \& Top.} & \\
+3:30 & 7010 Research Sem.\GridRoom{};
+  8850 Top.\ Alg.\ Top.\GridRoom{}
+  & \textit{9310 Operator Theory, --5:30\GridRoom{}};
+    \textit{9410 Galois--Groth.\GridRoom{}}
+  & 8850 Top.\ Alg.\ Top.; \textit{9950 Algebra\GridRoom{}} & &
+  \textit{9950 Algebra\GridRoom{}}\\
+\hline
+\end{tabular}
+
+\end{document}
