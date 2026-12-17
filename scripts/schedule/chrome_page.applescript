@@ -1,6 +1,7 @@
 on run argv
     set targetURL to item 1 of argv
     set jsCode to item 2 of argv
+    set waitSeconds to (item 3 of argv) as integer
     tell application "Google Chrome"
         if it is not running then error "Google Chrome is not running"
         set foundTab to missing value
@@ -20,8 +21,17 @@ on run argv
                 if not (loading of foundTab) then exit repeat
                 delay 0.25
             end repeat
-            delay 0.4
-            set theResult to (execute foundTab javascript jsCode)
+            -- The challenge page finishes loading before it redirects to HoosList.
+            set deadline to (current date) + waitSeconds
+            set theResult to "unknown"
+            repeat
+                if not (loading of foundTab) then
+                    set theResult to (execute foundTab javascript jsCode)
+                    if theResult is "zero" or theResult starts with ("ok" & linefeed) then exit repeat
+                end if
+                if (current date) >= deadline then exit repeat
+                delay 0.5
+            end repeat
         on error errMsg number errNum
             if madeTab then
                 try

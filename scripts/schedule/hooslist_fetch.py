@@ -73,12 +73,28 @@ def term_slug(semester: str) -> str:
     return f"{prefix}{year % 100:02d}"
 
 
+# The href can be "#" or absolute. The class is stable, and the markup escapes
+# '>' in attributes, so [^>]* stops at the end of the tag.
+SECTION_ANCHOR = re.compile(r"<a\b[^>]*\bjs-section-link\b[^>]*>")
+
 CHROME_SCRIPT = pathlib.Path(__file__).resolve().parent / "chrome_page.applescript"
+CHROME_WAIT_SECONDS = 30
 
 # Only the section anchors, not the whole 1.5MB document: they carry every field this
 # script reads, and collect() matches them wherever they sit.
-CHROME_JS = ('[...document.querySelectorAll("a.js-section-link")]'
-             '.map(a=>a.outerHTML).join("\\n")')
+CHROME_JS = r"""(() => {
+    if (document.readyState !== "complete") return "unknown";
+    const links = document.querySelectorAll("a.js-section-link");
+    if (links.length)
+        return "ok\n" + Array.from(links, a => a.outerHTML).join("\n");
+    if (document.title.startsWith("Just a moment") ||
+        document.querySelector('[id^="challenge-"], script[src*="/cdn-cgi/challenge-platform/"]'))
+        return "challenged";
+    if (document.title.includes("HoosList") &&
+        document.querySelector("main")?.innerText.includes("No results to show."))
+        return "zero";
+    return "unknown";
+})()"""
 
 CHROME_OFF_HELP = """\
 Chrome refused to hand over the page: executing JavaScript through AppleScript is
@@ -178,7 +194,8 @@ def fetch_via_chrome(term: str, group: str) -> str:
         ensure_chrome_running()
         keeper = threading.Thread(target=_keep_behind, args=(done,), daemon=True)
         keeper.start()
-        r = subprocess.run(["osascript", str(CHROME_SCRIPT), url, CHROME_JS],
+        r = subprocess.run(["osascript", str(CHROME_SCRIPT), url, CHROME_JS,
+                            str(CHROME_WAIT_SECONDS)],
                            capture_output=True, text=True, timeout=180)
     except FileNotFoundError:
         raise SystemExit("osascript not found; the Chrome route is macOS-only") from None
@@ -200,7 +217,15 @@ def fetch_via_chrome(term: str, group: str) -> str:
         raise SystemExit(f"could not read the page out of Chrome: {err}\n\n"
                          "Check that View > Developer > Allow JavaScript from Apple "
                          "Events is ticked in Chrome.")
-    return r.stdout
+    status, _, anchors = r.stdout.partition("\n")
+    if status == "ok" and SECTION_ANCHOR.search(anchors):
+        return anchors
+    if status == "zero" and not anchors.strip():
+        return ""
+    if status == "challenged":
+        raise SystemExit(f"Cloudflare's challenge did not clear within {CHROME_WAIT_SECONDS} s. "
+                         f"Open {url} once in Chrome and rerun.")
+    raise SystemExit(f"Chrome's page read returned nothing recognizable for {url}.")
 
 
 def fetch(term: str, group: str, which: str = "", chrome: bool = False) -> str:
@@ -292,10 +317,7 @@ def ambiguous_surnames(names) -> set[str]:
 
 
 def collect(page: str) -> list[dict]:
-    # Matched on the class alone rather than on the href, which is "#" as served but
-    # absolute once a browser has resolved it. No attribute holds a raw '>' (the markup
-    # escapes them), so [^>]* stops at the end of the tag.
-    anchors = re.findall(r"<a\b[^>]*\bjs-section-link\b[^>]*>", page)
+    anchors = SECTION_ANCHOR.findall(page)
     raw = [parse_attrs(a) for a in anchors]
     ambiguous = ambiguous_surnames(r.get("instructors") or "" for r in raw)
 
