@@ -4,6 +4,7 @@ lastname: Ono
 name: Ken
 general_position: faculty
 position: Commonwealth Professor of Mathematics
+field_of_interest: Number Theory
 office: 228 Kerchof Hall 
 phone: 434-924-4933
 email: ko5wk@virginia.edu

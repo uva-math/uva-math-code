@@ -4,6 +4,7 @@ lastname: Földes
 name: Juraj
 general_position: faculty
 position: Associate Professor
+field_of_interest: PDEs
 office: 322 Kerchof  Hall
 phone: 434-243-8748
 email: jf8dc@virginia.edu

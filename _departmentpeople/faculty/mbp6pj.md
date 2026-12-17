@@ -5,6 +5,7 @@ name: J.D.
 pronouns: he/him
 general_position: faculty
 position: Assistant Professor
+field_of_interest: Algebraic and Geometric Topology
 office: 331 Kerchof Hall 
 phone: 434-243-7779 
 email: mbp6pj@virginia.edu

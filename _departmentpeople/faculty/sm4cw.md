@@ -5,6 +5,7 @@ name: Sara
 pronouns: she/her
 general_position: faculty
 position: Associate Professor
+field_of_interest: Geometry
 office: 309 Kerchof Hall
 phone: 434-924-8896
 email: sm4cw@virginia.edu

@@ -4,6 +4,7 @@ lastname: Gromoll
 name: Christian
 general_position: faculty
 position: Associate Professor
+field_of_interest: Probability
 office: 204 Kerchof Hall
 phone: 434-924-4152
 email: gromoll@virginia.edu

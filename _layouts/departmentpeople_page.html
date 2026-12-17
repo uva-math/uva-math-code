@@ -61,7 +61,7 @@
 
       </div>
 
-      {%if page.specialty != null %}<h2 class="mt-4">Research interests</h2><p>{{page.specialty}}</p>{%endif%}
+      {%if page.specialty != null %}<h2 class="mt-4">Research interests</h2><p>{{page.specialty}}</p>{% elsif page.field_of_interest != null %}<h2 class="mt-4">Research interests</h2><p>{{page.field_of_interest}}</p>{%endif%}
       {%if page.research_tags != null %}
       <div class="mt-4">{% for tag in page.research_tags %}
         {% for def_tag in site.data.research_tags %}

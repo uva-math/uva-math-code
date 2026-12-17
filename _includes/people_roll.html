@@ -13,7 +13,7 @@
       ({{ppl.pronouns}})
       {%endif%}
       <div class="mb-1" style="font-weight: 500"><em>{{ ppl.position }}{% if ppl.years != null %}, {{ ppl.years }}{% endif %}</em></div>
-      {%if ppl.specialty != null %} <div class="mb-1" style="font-size:0.9em;">{{ppl.specialty}}</div>{%endif%}
+      {%if ppl.specialty != null %} <div class="mb-1" style="font-size:0.9em;">{{ppl.specialty}}</div>{% elsif ppl.field_of_interest != null %} <div class="mb-1" style="font-size:0.9em;">{{ppl.field_of_interest}}</div>{%endif%}
       {%if ppl.research_tags != null %}
       <div class="mb-1">{% for tag in ppl.research_tags %}
         {% for def_tag in site.data.research_tags %}

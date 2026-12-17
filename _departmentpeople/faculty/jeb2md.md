@@ -4,6 +4,7 @@ lastname: Bergner
 name: Julie
 general_position: faculty
 position: Professor
+field_of_interest: Algebraic Topology
 office: 319 Kerchof Hall
 phone: 434-924-4954
 email: jeb2md@virginia.edu

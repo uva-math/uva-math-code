@@ -5,6 +5,7 @@ name: Benjamin
 pronouns: he/him
 general_position: faculty
 position: Associate Professor
+field_of_interest: Functional Analysis
 office: 219 Kerchof Hall
 phone: 434-243-8778
 email: brh5c@virginia.edu

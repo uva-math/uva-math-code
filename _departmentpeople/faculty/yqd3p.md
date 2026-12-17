@@ -4,6 +4,7 @@ lastname: Do
 name: Yen
 general_position: faculty
 position: Associate Professor
+field_of_interest: Harmonic Analysis
 office: 329 Kerchof Hall
 phone: 434-243-7702
 email: yqd3p@virginia.edu

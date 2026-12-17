@@ -5,6 +5,7 @@ name: Evangelia
 pronouns: she/her/hers
 general_position: faculty
 position: Associate Professor
+field_of_interest: Arithmetic Geometry
 office: 221 Kerchof Hall
 phone: 434-924-1790
 email: eg4va@virginia.edu

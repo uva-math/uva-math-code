@@ -4,6 +4,7 @@ lastname: Farhat
 name: Aseel
 general_position: faculty
 position: Associate Professor
+field_of_interest: PDEs
 office: 225 Kerchof Hall
 phone:
 email: af7py@virginia.edu

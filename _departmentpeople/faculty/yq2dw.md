@@ -4,6 +4,7 @@ lastname: Qi
 name: You
 general_position: faculty
 position: Associate Professor
+field_of_interest: Representation Theory
 office: 305 Kerchof Hall
 phone: 434-924-4936
 email: yq2dw@virginia.edu

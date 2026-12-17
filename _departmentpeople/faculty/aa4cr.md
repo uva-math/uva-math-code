@@ -4,6 +4,7 @@ lastname: Abdesselam
 name: Abdelmalek
 general_position: faculty
 position: Associate Professor
+field_of_interest: Mathematical Physics
 office: 227 Kerchof Hall
 phone: 434-924-4926
 email: malek@virginia.edu

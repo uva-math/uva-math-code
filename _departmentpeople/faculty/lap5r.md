@@ -5,6 +5,7 @@ name: Leonid
 pronouns: he/him
 general_position: faculty
 position: Professor and Chair
+field_of_interest: Probability
 office: 209 Kerchof Hall
 phone: 434-924-4167
 email: petrov@virginia.edu

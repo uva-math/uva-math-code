@@ -4,6 +4,7 @@ lastname: Koberda
 name: Thomas
 general_position: faculty
 position: Professor
+field_of_interest: Geometric Group Theory
 office: 304 Kerchof Hall
 phone: 434-924-4941
 email: tmk5a@virginia.edu

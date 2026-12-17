@@ -4,6 +4,7 @@ lastname: Mark
 name: Thomas
 general_position: faculty
 position: Professor
+field_of_interest: Geometric Topology
 office: 327 Kerchof Hall
 phone: 434-924-4948
 email: tmark@virginia.edu

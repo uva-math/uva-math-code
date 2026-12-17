@@ -4,6 +4,7 @@ lastname: Reidys
 name: Christian
 general_position: faculty
 position: Professor
+field_of_interest: Applied Mathematics
 office: 223 Kerchof Hall
 # phone: 
 email: cmr3hk@virginia.edu

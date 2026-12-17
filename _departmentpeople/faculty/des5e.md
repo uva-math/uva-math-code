@@ -4,6 +4,7 @@ lastname: Sherman
 name: David
 general_position: faculty
 position: Associate Professor
+field_of_interest: Operator Algebras
 office: 211 Kerchof Hall
 phone: 434-924-7079
 email: dsherman@virginia.edu

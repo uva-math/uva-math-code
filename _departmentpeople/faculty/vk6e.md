@@ -4,6 +4,7 @@ lastname: Krushkal
 name: Slava
 general_position: faculty
 position: Professor
+field_of_interest: Geometric Topology
 office: 321 Kerchof Hall
 phone: 434-924-4949
 email: krushkal@virginia.edu

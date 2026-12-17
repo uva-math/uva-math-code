@@ -4,6 +4,7 @@ lastname: Abramenko
 name: Peter
 general_position: faculty
 position: Professor
+field_of_interest: Group Theory
 office: 306 Kerchof Hall
 phone: 434-924-4162
 email: pa8e@virginia.edu

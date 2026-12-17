@@ -111,21 +111,23 @@ They will be shown in the list of people and on the person's page at the departm
 However, this information should be kept up to date, and so office
 hours should probably not be added for all facutly.
 
-<span class="nonupper-h5">areas</span>
+<span class="nonupper-h5">field\_of\_interest</span>
+
+Optional. One short field, as in the graduate program brochure, for example `field_of_interest: Algebraic Topology`.
+It is listed on the [research areas page]({{site.url}}/facultyresearch/) and on the cards of the research area pages.
+When there is no `specialty`, it is also shown as the research interests on the person's page and in the lists of people.
+
+<span class="nonupper-h5">research\_tags</span>
 
 This is a field which determines how people are displayed by research area
 in the general lists of the people in the department (for example, [Analysis research group]({{site.url}}/research/APDE/)).
 See [below](#research_areas_pages) for details.
 
-<span class="nonupper-h5">grad\_general\_areas and grad\_special\_areas</span>
-
-These fields determine only where the person is displayed in the [graduate research areas information page]({{site.url}}/graduate/research_areas/).
-
 ### Adding/removing people
 
 To *add a person*, make a new file and fill all the fields in. The person's page will appear on the website on correct pages.
 
-To *remove a person*, either delete the file, or remove it from the building of the website by adding `published: false`, say, before the `areas:` line.
+To *remove a person*, either delete the file, or remove it from the building of the website by adding `published: false`, say, before the `research_tags:` line.
 
 To unpublish a person's page, set `published: false` in their file, or move the file to the `/_UNPUBLISHED/` directory.
 
@@ -135,35 +137,27 @@ To unpublish a person's page, set `published: false` in their file, or move the 
 
 ### Adding research areas to people
 
-The listings of people by research area such as [{{site.url}}/research/APDE/]({{site.url}}/research/APDE/) are generated automatically. To ensure correct generation of the website, one needs to add the exact research areas to each person's configuration, as in the example above:
+The listings of people by research area such as [{{site.url}}/research/APDE/]({{site.url}}/research/APDE/) are generated automatically from the tags in each person's configuration, as in the example above:
 
 {% highlight html %}
-areas:
-  - Algebra, Arithmetic Geometry/Number Theory, Representation Theory
-  - Geometry, Topology
+research_tags:
+- PR
+- CO
 {% endhighlight %}
 
-Possible values for research areas are quite broad and include the cup signs $$\cup$$ to indicate this. Here are the possible values for research areas one can put into a person's `.md` page:
+Here are the possible tags:
 
 <ul>
-{% for area in site.data.research_areas %}
-<li><code class="highlighter-rouge">{{area.name | replace: '&nbsp;$$\cup$$&nbsp;', '&amp;nbsp;$$\cup$$&amp;nbsp;'}}</code></li>
-{% endfor %}
+{% for tag in site.data.research_tags %}{% unless tag.overtag %}
+<li><code class="highlighter-rouge">{{tag.tag}}</code> {{tag.name}}</li>
+{% endunless %}{% endfor %}
 </ul>
 
-The list of these values is in the file `_data/research_areas.yml` ([GitHub link](https://github.com/uva-math/uva-math-code/blob/master/_data/research_areas.yml)), here is an example of one entry (the dash in the first line and indentation are important):
-
-{% highlight html %}
--
-  name: Analysis, PDE, Operator Algebras
-  h-name: Analysis &cup; PDE &cup; Operator Algebras
-  shortname: analysis
-{% endhighlight %}
+The tags are defined in the file `_data/research_tags.yml` ([GitHub link](https://github.com/uva-math/uva-math-code/blob/master/_data/research_tags.yml)). An entry with `overtag: true` is a group: it lists everyone who has one of the tags under its `includes`.
 
 ### Changing global research areas
 
-For correct display of research areas, three conditions must be met:
+For correct display of research areas, two conditions must be met:
 
-1. The research area is described in `_data/research_areas.yml` as above
-2. A simple file corresponding to the research area with permalink corresponding to the area's `shortname` must be manually created. These files are in `people/research/` folder, see an [example file on GitHub](https://github.com/uva-math/uva-math-code/blob/master/people/research/analysis.md).
-2. In the people's pages, the research area should be listed exactly, according to its `name` field.
+1. The tag or group is described in `_data/research_tags.yml` as above
+2. A simple file with permalink corresponding to its `tag` must be manually created. These files are in `people/research/` folder, see an [example file on GitHub](https://github.com/uva-math/uva-math-code/blob/master/people/research/analysis.md).

@@ -2,6 +2,8 @@
 title: Research Areas
 layout: static_page_no_right_menu
 permalink: /facultyresearch/
+redirect_from:
+  - /graduate/research_areas/
 nav_id: Research Areas
 nav_weight: 0
 nav_nesting: true
@@ -29,6 +31,20 @@ published: true
   <li>Probability</li>
   <li>Representation Theory</li>
 </ul>
+<h2 class="mt-4 mb-3">Faculty and fields of interest</h2>
+<table class="table table-sm">
+  <thead>
+    <tr><th scope="col">Faculty</th><th scope="col">Field of interest</th></tr>
+  </thead>
+  <tbody>
+  {% assign sorted_people = site.departmentpeople | sort: 'lastname' %}
+  {% for person in sorted_people %}
+    {% if person.general_position == "faculty" and person.field_of_interest %}
+    <tr><td><a href="{{site.url}}/people/{{person.UVA_id}}/">{{person.name}} {{person.lastname}}</a></td><td>{{person.field_of_interest}}</td></tr>
+    {% endif %}
+  {% endfor %}
+  </tbody>
+</table>
 <p>UVA Mathematics generally hosts ~12 postdoctoral fellows who conduct research in areas that complement the permanent faculty research. </p>
 <p>UVA Mathematics hosts a wide variety of <a href="{{site.url}}/calendar/">research seminars</a>.</p>
 

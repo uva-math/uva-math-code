@@ -5,6 +5,7 @@ name: Jennifer
 pronouns: she/her
 general_position: faculty
 position: Marvin Rosenblum Professor of Mathematics
+field_of_interest: Algebraic Combinatorics
 office: 206 Kerchof Hall
 phone: 434-924-4934
 email: jlm6cj@virginia.edu
