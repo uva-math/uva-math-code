@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Weiqiang Wang Receives UVA Student/Postdoc Research Mentor Award"
-date: 2027-01-14 09:00:00 -0500
+date: 2027-01-05 07:00:00 -0500
 comments: false
 categories: news awards swiper-news
 image: __SITE_URL__/img/people/Wang.jpg
