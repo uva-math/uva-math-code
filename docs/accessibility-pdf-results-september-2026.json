@@ -2310,7 +2310,7 @@
       "pdfua1": true,
       "managed_by": "scripts/schedule/schedule_build.py",
       "original_sha256": "9775f6fa4d2d903117be22fc43d3a94148d4f540dff82809afe3652f8a4d5a06",
-      "sha256": "8e34e479b9acb229a57c58d5b9f06ede07c6cdbdb4f6c61221d18bda9156ea6c"
+      "sha256": "4d8e041d4efeba4869dc965b88ff9d716a6f4466450a7be237c5d03e73909944"
     },
     {
       "pdf": "seminars/colloq/files/Gilles_Fall2020.pdf",
