@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--
+  MATC 2027 template.
+  Everything to fill in is in [SQUARE BRACKETS], so search for "[" to find what is left.
+  Links to fill in are written as href="#".
+-->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MATC-27</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400&family=Merriweather:wght@400;700;900&display=swap">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #fff; color: #212121; font: 16px/1.7 Merriweather, Georgia, serif; }
+
+    /* Top bar */
+    .bar { position: sticky; top: 0; padding: 12px 28px; background: #212121; font: 300 20px/1.6 Lato, sans-serif; }
+    .bar a { color: #fff; text-decoration: none; }
+
+    /* Layout */
+    main { max-width: 1180px; margin: 0 auto; padding: 0 24px 64px; }
+    section { margin-top: 64px; }
+    .columns { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 64px; }
+    .center { text-align: center; }
+
+    /* Text */
+    h1, h2, h3, p { margin: 0; }
+    h1 { font-size: 48px; line-height: 1.3; color: #17093d; }
+    h2 { font-size: 24px; }
+    h3 { font-size: 18px; }
+    .place { margin-top: 28px; font: 32px/1.4 Lato, sans-serif; color: #17093d; }
+    .date { margin-top: 16px; font-size: 18px; color: #11062c; }
+    .note { font-size: 13px; }
+    .big-link { font-size: 24px; }
+    .big-link a { font-weight: 700; color: #006580; }
+    a { color: #1155cc; overflow-wrap: anywhere; }
+
+    /* Lists */
+    ul { margin: 0; padding: 0; list-style: none; font-size: 18px; }
+    ul.bullets { padding-left: 20px; list-style: square; font-size: 16px; }
+    ul.bullets li { margin-bottom: 8px; }
+    section h3 + ul.bullets { margin-top: 8px; }
+
+    /* Conference picture */
+    .picture { display: block; justify-self: center; width: 265px; max-width: 100%; height: auto; }
+    .picture-placeholder { height: 480px; border: 2px dashed #999; display: grid; place-items: center; text-align: center; color: #666; }
+
+    /* Phones */
+    @media (max-width: 720px) {
+      .columns { grid-template-columns: 1fr; }
+      h1 { font-size: 32px; }
+      .place { font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="bar"><a href="#">MATC-27</a></div>
+
+<main>
+
+  <!-- TITLE -->
+  <section class="center">
+    <h1>Mid-Atlantic Topology Conference</h1>
+    <p class="place">University of Virginia, Charlottesville, VA</p>
+    <p class="date">April 3-4, 2027</p>
+    <!-- Optional extra line:
+    <p>celebrating [Name]'s [Nth] birthday!</p>
+    -->
+  </section>
+
+  <!-- SPEAKERS -->
+  <section class="columns">
+    <div>
+      <h2>Plenary speakers</h2>
+      <ul>
+        <li>Dan Isaksen (Wayne State University)</li>
+        <li>Paula Verdugo (Max Planck Institute for Mathematics)</li>
+        <li>Oliver Wang (University of Virginia)</li>
+        <li>Shangjie Zhang (University of Washington)</li>
+      </ul>
+    </div>
+    
+      <div>
+      <h2>Contributed Talks</h2>
+      <ul>
+        <li>TBD - apply using the registration form below.</li>
+        <!--<li>Apply using the registration form below.</li>-->
+      </ul>
+    </div>
+
+    <!-- To use a picture, put it next to this file and replace the div below with:
+    <img class="picture" src="picture.jpg" alt="">
+    -->
+    <!--
+    <div class="picture picture-placeholder">[Picture]</div>
+    -->
+  </section>
+
+  <!-- SCHEDULE (times are from 2025) -->
+  <section>
+    <h2 class="center">Schedule</h2>
+    <br>
+    <div class="columns">
+      <div>
+        <h3>Saturday</h3>
+        <ul>
+          <li>9:00-9:30: Registration/coffee+bagels</li>
+          <li>9:30-10:30: [Plenary talk]</li>
+          <li>10:30-11:00: Break</li>
+          <li>11:00-12:00: [Contributed talks]</li>
+          <li>12:00-2:30: Lunch</li>
+          <li>2:30-3:30: [Contributed talks]</li>
+          <li>3:30-4:00: Break</li>
+          <li>4:00-5:00: [Plenary talk]</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Sunday</h3>
+        <ul>
+          <li>9:00-9:30: Coffee+bagels</li>
+          <li>9:30-10:30: [Plenary talk]</li>
+          <li>10:30-11:00: Break</li>
+          <li>11:00-12:00: [Plenary talk]</li>
+        </ul>
+        <br>
+        <!--
+        <p class="big-link"><a href="#">Titles and abstracts</a></p>
+        -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ADDITIONAL INFORMATION -->
+  <section>
+    <h2 class="center">Additional information</h2>
+    <br>
+    <div class="columns">
+      <div>
+        <h3>Location:</h3>
+        <ul class="bullets">
+          <li>All talks will take place in <b>[TBD]</b>.</li>
+          <li>Coffee and bagels will be available in <b>314 Kerchof Hall</b> before the first talks on Saturday and Sunday.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Parking:</h3>
+        <p>Free parking in the lot south of Clark Hall, the Scott Stadium South Lot, and the East A Lot. </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- REGISTRATION -->
+  <section class="center">
+    <p class="big-link"><a href="https://forms.gle/qHeiqgRBBGBYUxSN8">Registration form</a> (funding and contributed talk deadline: January 24, 2027)</p>
+    <!-- Optional note:
+    <p class="note">Note: [anything else people should know].</p>
+    -->
+  </section>
+
+  <!-- ORGANIZERS -->
+  <section>
+    <h2>Organizers:</h2> <p style="font-size:18px">Julie Bergner and J.D. Quigley</p>
+    <!--<ul>
+      <li>Julie Bergner </li>
+      <li>J.D. Quigley </li>
+    </ul>
+    -->
+  </section>
+
+</main>
+</body>
+</html>
