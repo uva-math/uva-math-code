@@ -355,7 +355,7 @@ This repository contains the source code for the University of Virginia Mathemat
 
 ### Key Technology Stack
 - **Jekyll** - Static site generator that converts markdown to HTML
-- **GitHub Pages** - Hosting and deployment
+- **GitHub Actions** - Builds the site and syncs it to S3 (`.github/workflows/github-actions-s3-publish.yml`)
 - **Markdown** - Primary content format
 - **YAML** - Configuration and structured data
 
